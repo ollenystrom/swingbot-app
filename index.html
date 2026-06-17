@@ -242,7 +242,7 @@ function scoreIt(inst, data) {
   const risk=close-stop;
   const rr1=risk>0?+((tp1-close)/risk).toFixed(2):0;
   const rr2=risk>0?+((tp2-close)/risk).toFixed(2):0;
-  if(rr1<2.0) return null;
+  // if(rr1<2.0) return null;
 
   return {
     ...inst,score:pts,grade:pts>=90?"A+":"A",
