@@ -96,7 +96,7 @@
 
 <div class="content">
   <div class="info-box" id="info-box">
-    ℹ️ Skannar 10 instrument med 13s paus (API-limit 5/min). Tar ca 2 min. Max 25 skanningar/dag.
+    ℹ️ Skannar 8 instrument med 13s paus (API-limit 5/min). Tar ca 2 min. Max 25 skanningar/dag.
   </div>
   <button class="scan-btn" id="scan-btn" onclick="startScan()">🔍 SKANNA MARKNADEN</button>
   <div id="warn-box" style="display:none" class="warn"></div>
@@ -116,16 +116,14 @@ const PROXY   = "https://swingbot-proxy.vercel.app/api/proxy";
 
 
 const WATCHLIST = [
-  { ticker:"NVDA", name:"NVIDIA",       sector:"AI/Chips",  cur:"$" },
-  { ticker:"META", name:"Meta",         sector:"Social/AI", cur:"$" },
-  { ticker:"MSFT", name:"Microsoft",    sector:"Cloud/AI",  cur:"$" },
-  { ticker:"AAPL", name:"Apple",        sector:"Tech",      cur:"$" },
-  { ticker:"AMD",  name:"AMD",          sector:"Chips",     cur:"$" },
-  { ticker:"GLD",  name:"Guld ETF",     sector:"Råvara",    cur:"$" },
-  { ticker:"IBIT", name:"Bitcoin ETF",  sector:"Krypto",    cur:"$" },
-  { ticker:"SLV",  name:"Silver ETF",   sector:"Råvara",    cur:"$" },
-  { ticker:"USO",  name:"Olja ETF",     sector:"Energi",    cur:"$" },
-  { ticker:"ETHA", name:"Ethereum ETF", sector:"Krypto",    cur:"$" },
+  { ticker:"NVDA", name:"NVIDIA",     sector:"AI/Chips",  cur:"$" },
+  { ticker:"META", name:"Meta",       sector:"Social/AI", cur:"$" },
+  { ticker:"MSFT", name:"Microsoft",  sector:"Cloud/AI",  cur:"$" },
+  { ticker:"AAPL", name:"Apple",      sector:"Tech",      cur:"$" },
+  { ticker:"AMD",  name:"AMD",        sector:"Chips",     cur:"$" },
+  { ticker:"GLD",  name:"Guld ETF",   sector:"Råvara",    cur:"$" },
+  { ticker:"SLV",  name:"Silver ETF", sector:"Råvara",    cur:"$" },
+  { ticker:"USO",  name:"Olja ETF",   sector:"Energi",    cur:"$" },
 ];
 
 let signals = [], statuses = {}, scanning = false;
@@ -204,10 +202,10 @@ function scoreIt(inst, data) {
   const slope=(e200v-e200[i-20])/e200[i-20]*100;
   const p200=(close-e200v)/e200v*100;
 
-  // Hårda filter (tillfälligt borttagna för test)
-  // if(close<=e50v||e50v<=e200v||adxV<20) return null;
-  // if(rsiV<45||rsiV>78) return null;
-  // if(volR<0.7||atrPct<0.5||atrPct>15) return null;
+  // Hårda filter
+  if(close<=e50v||e50v<=e200v||adxV<20) return null;
+  if(rsiV<45||rsiV>78) return null;
+  if(volR<0.7||atrPct<0.5||atrPct>15) return null;
 
   let pts=0;const reasons=[];
   const sp=(close-e50v)/e50v*100;
