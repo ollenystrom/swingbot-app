@@ -234,7 +234,7 @@ function scoreIt(inst, data) {
   pts=Math.min(Math.round(pts*10)/10,100);
   if(pts<0) return null;
 
-  const stopPct=Math.max(0.03,Math.min(0.07,atrV*1.5/close));
+  const stopPct=0.05;
   const stop=+(close*(1-stopPct)).toFixed(2);
   const tp1=+(close*1.10).toFixed(2),tp2=+(close*1.15).toFixed(2);
   const risk=close-stop;
@@ -246,7 +246,7 @@ function scoreIt(inst, data) {
     ...inst,score:pts,grade:pts>=90?"A+":"A",
     leverage:pts>=90?3:pts>=85?2:1,
     entry:+close.toFixed(2),stop,
-    stopPct:+(stopPct*100).toFixed(1),
+    stopPct:5.0,
     tp1,tp2,rr1,rr2,
     rsi:+rsiV.toFixed(1),adx:+adxV.toFixed(1),
     volR:+volR.toFixed(2),atrPct:+atrPct.toFixed(1),
